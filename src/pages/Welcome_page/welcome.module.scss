@@ -1,0 +1,44 @@
+.welcome_page{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.welcome_card{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap:10px;
+    background:white;
+    padding:20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+    height:190px;
+    width:350px;
+
+    h2{
+        font-size: larger;
+        font-weight: 600;
+    }
+
+    button{
+        margin-top: 10px;
+        width:40%;
+        height:40px;
+        padding:10px;
+        border-radius:7px;
+        border:transparent;
+        background-color: rgb(240, 128, 212);
+        color:white;
+        font-weight:bold;
+        font-size: 14px;
+        transition: all 0.2s ease-in-out;
+        &:hover{
+            background-color:rgb(255, 0, 191);
+            scale:1.1;
+            font-size: 15px;
+        }
+    }
+}

@@ -6,8 +6,6 @@ import DateTime_page from "./pages/DateTime_page";
 import Activity_page from "./pages/Activity_page";
 import Final_page from "./pages/Final_page";
 
-import './App.css'
-
 function App(){
   const [step,setStep]=useState(0);
   return(
@@ -16,7 +14,7 @@ function App(){
       {step===1 && <Questions_page setStep={setStep}/>}
       {step===2 && <DateTime_page setStep={setStep}/>}
       {step===3 && <Activity_page setStep={setStep}/>}
-      {step===4 && <Final_page setStep={setStep}/>}
+      {step===4 && <Final_page/>}
     </>
   )
 }
