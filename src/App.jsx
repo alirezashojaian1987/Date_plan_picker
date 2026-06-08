@@ -8,12 +8,18 @@ import Final_page from "./pages/Final_page";
 
 function App(){
   const [step,setStep]=useState(0);
+  const [date_data,set_date_data]=useState({
+    date:null,
+    time:"",
+    activity:"",
+  });
+
   return(
     <>
       {step===0 && <Welcome_page setStep={setStep}/>}
       {step===1 && <Questions_page setStep={setStep}/>}
-      {step===2 && <DateTime_page setStep={setStep}/>}
-      {step===3 && <Activity_page setStep={setStep}/>}
+      {step===2 && <DateTime_page setStep={setStep} date_data={date_data} set_date_data={set_date_data} />}
+      {step===3 && <Activity_page setStep={setStep} date_data={date_data} set_date_data={set_date_data} />}
       {step===4 && <Final_page/>}
     </>
   )
