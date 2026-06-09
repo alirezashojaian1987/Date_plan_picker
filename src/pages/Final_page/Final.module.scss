@@ -1,0 +1,46 @@
+.Final_page{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .summary_card{
+        width:600px;
+        background: white;
+        border-radius:12px;
+        padding:35px;
+        text-align: center;
+        box-shadow:0 15px 40px rgba(0,0,0,.08);
+        h1{
+            color:#d81b60;
+            margin-bottom: 15px;
+        }
+
+        .plan_box{
+            margin:30px auto;
+            width:fit-content;
+            text-align:left;
+            background:#fafafa;
+            padding:20px;
+            border-radius:15px;
+
+            p{
+                margin:10px 0;
+            }
+        }
+
+        .send_btn{
+            margin-top:20px;
+            border:none;
+            padding:16px 35px;
+            border-radius:40px;
+            background:#ff4fa3;
+            color:white;
+            cursor:pointer;
+            font-weight:bold;
+            transition:0.3s;
+            &:hover{
+                transform: scale(1.01);
+            }
+        }
+    }
+}

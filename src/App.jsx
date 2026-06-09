@@ -20,7 +20,7 @@ function App(){
       {step===1 && <Questions_page setStep={setStep}/>}
       {step===2 && <DateTime_page setStep={setStep} date_data={date_data} set_date_data={set_date_data} />}
       {step===3 && <Activity_page setStep={setStep} date_data={date_data} set_date_data={set_date_data} />}
-      {step===4 && <Final_page/>}
+      {step===4 && <Final_page date_data={date_data}/>}
     </>
   )
 }
