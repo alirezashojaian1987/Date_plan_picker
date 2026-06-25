@@ -1,11 +1,17 @@
+@import "../../styles/variables.scss";
+
 .DateTime_page{
     display: flex;
     flex-direction: column;
     align-items: center;
+    position: relative;
+    z-index: 2;
     gap:30px;
 
     h1{
         color:#e91e63;
+        text-align:center;
+        line-height:1.3;
     }
 
     .content{
@@ -35,7 +41,8 @@
         padding:15px;
         border:1px solid transparent;
         border-radius: 15px;
-        background: white;
+        background:rgba(255,255,255,0.85);
+        backdrop-filter:blur(8px);
         cursor: pointer;
         box-shadow: 0 5px 15px rgba(0,0,0,0.08);
         transition: all 0.3s ease-in-out;
@@ -61,10 +68,15 @@
 
     .selected_time{
         transform: scale(1.03);
-        border:1px solid rgb(253, 52, 152);
-        background: #faf0f5;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-
+        // border:1px solid rgb(253, 52, 152);
+        // background: #faf0f5;
+        // box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        background: linear-gradient(
+            135deg,
+            #ffe9f5,
+            #f7cde2,
+        );
+        box-shadow: 0 10px 25px rgba(253,52,152,0.2);;
         animation: selectedPop 0.3s ease-in-out;
     }
 
@@ -72,13 +84,14 @@
         border:none;
         padding:15px 40px;
         border-radius: 12px;
-        background-color: hotpink;
+        background-color:$primary_color;
         color:white;
         font-weight: bold;
         cursor: pointer;
-        transition: 0.2s;
+        transition:all 0.2s ease-in;
         &:hover{
             transform: scale(1.03);
+            background-color: $primary_color_hovered;
         }
     }
 }

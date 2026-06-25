@@ -8,22 +8,22 @@ export default function DateTime_page({ setStep,date_data,set_date_data }){
     const [selectedTime,setSelectedTime]=useState(date_data.time || "");
     const times=[
         {
-            title:"Morning",
+            title:"☀️Morning",
             desc:"Some exercise together maybe?",
         },
 
         {
-            title:"Afternoon",
+            title:"🌤Afternoon",
             desc:"Lunch & stroll",
         },
 
         {
-            title:"Evening",
+            title:"🌆Evening",
             desc:"Dinner & vibes",
         },
 
         {
-            title:"Late night",
+            title:"🌙Late night",
             desc:"Let's have a chat",
         },
     ];
