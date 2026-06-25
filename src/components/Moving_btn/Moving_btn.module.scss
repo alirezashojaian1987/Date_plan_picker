@@ -1,17 +1,28 @@
+@import "../../styles/variables.scss";
+
 .no_btn{
-        width:70px;
-        height:40px;
-        padding:10px;
-        border-radius:7px;
-        border:transparent;
-        background-color: rgb(240, 128, 212);
-        color:white;
-        font-weight:bold;
-        font-size: 14px;
-        transition: left 0.2s ease, top 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
-        &:hover{
-            background-color:rgb(255, 0, 191);
-            scale:1.1;
-            font-size: 15px;
-        }
+    width:70px;
+    height:40px;
+
+    border:none;
+    border-radius:7px;
+
+    background-color:$primary_color;
+    color:white;
+
+    font-weight:bold;
+    font-size:14px;
+
+    cursor:pointer;
+
+    transition:
+        left .25s ease,
+        top .25s ease,
+        transform .2s ease,
+        background-color .2s ease;
+
+    &:hover{
+        background-color:$primary_color_hovered;
+        transform:scale(1.08);
+    }
 }

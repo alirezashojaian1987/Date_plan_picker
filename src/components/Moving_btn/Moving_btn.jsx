@@ -1,11 +1,13 @@
 import styles from "./Moving_btn.module.scss";
-import { useState } from "react";
+import { useState, useRef } from "react";
 
-export default function Moving_btn({ children }) {
+export default function Moving_btn({ children }){
 
-    const [btn_position,set_btn_position]=useState(null);
+    const buttonRef=useRef(null);
 
-    const move_btn=()=>{
+    const [btnPosition, setBtnPosition]=useState(null);
+
+    const getRandomPosition=()=>{
         const buttonWidth=70;
         const buttonHeight=40;
         const margin=20;
@@ -13,36 +15,58 @@ export default function Moving_btn({ children }) {
         let y;
         do{
             x=
-                Math.random()*
-                (window.innerWidth - buttonWidth - margin * 2) + margin;
+                Math.random() *
+                (window.innerWidth - buttonWidth - margin * 2) +
+                margin;
 
             y=
-                Math.random()*
-                (window.innerHeight - buttonHeight - margin * 2) + margin;
+                Math.random() *
+                (window.innerHeight - buttonHeight - margin * 2) +
+                margin;
 
-        }
+        } 
         while(
-            btn_position &&
-            Math.abs(x-btn_position.x)<150 &&
-            Math.abs(y-btn_position.y)<100
+            btnPosition &&
+            Math.abs(x - btnPosition.x) < 150 &&
+            Math.abs(y - btnPosition.y) < 100
         );
-
-        set_btn_position({ x, y });
+        return { x, y };
     };
 
-    return (
+    const moveBtn=()=>{
+        if (!buttonRef.current) return;
+
+        if (!btnPosition){
+            const rect = buttonRef.current.getBoundingClientRect();
+            setBtnPosition({
+                x: rect.left,
+                y: rect.top
+            });
+
+            requestAnimationFrame(()=>{
+                requestAnimationFrame(()=>{
+                    setBtnPosition(getRandomPosition());
+                });
+            });
+            return;
+        }
+        setBtnPosition(getRandomPosition());
+    };
+
+    return(
         <button
+            ref={buttonRef}
             className={styles.no_btn}
-            onMouseEnter={move_btn}
-            onTouchStart={move_btn}
+            onMouseEnter={moveBtn}
+            onTouchStart={moveBtn}
             style={
-                btn_position
-                    ?{
+                btnPosition
+                    ? {
                         position: "fixed",
-                        left: `${btn_position.x}px`,
-                        top:`${btn_position.y}px`
+                        left: `${btnPosition.x}px`,
+                        top: `${btnPosition.y}px`
                     }
-                    :{}
+                    : {}
             }
         >
             {children}

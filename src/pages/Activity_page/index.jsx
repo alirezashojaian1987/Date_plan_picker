@@ -48,7 +48,7 @@ export default function Activity_page({ setStep,date_data,set_date_data }){
 
     const handleNext=()=>{
         if(!selected_activity){
-            alert("Choose an activity!");
+            alert("Choose an activity!🥹");
             return;
         }
 
