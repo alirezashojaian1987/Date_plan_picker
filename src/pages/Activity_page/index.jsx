@@ -44,6 +44,8 @@ export default function Activity_page({ setStep,date_data,set_date_data }){
         },
     ];
 
+    const [customActivity,setCustomActivity]=useState("");
+
     const handleNext=()=>{
         if(!selected_activity){
             alert("Choose an activity!");
@@ -65,8 +67,10 @@ export default function Activity_page({ setStep,date_data,set_date_data }){
                 {activities.map(activity=>(
                     <div
                         key={activity.title}
-                        className={styles.selected_activity===activity.title
-                            ? `${styles.card} ${styles.selected}`:styles.card
+                        className={
+                            selected_activity===activity.title
+                            ? `${styles.card} ${styles.selected}`
+                            : styles.card
                         }
                         onClick={()=>set_selected_activity(activity.title)}
                     >
@@ -75,6 +79,22 @@ export default function Activity_page({ setStep,date_data,set_date_data }){
                         <p>{activity.desc}</p>
                     </div>
                 ))}
+            </div>
+
+            <div className={styles.custom_activity}>
+                <label>
+                    Something else in mind? ✨
+                </label>
+
+                <input
+                    type="text"
+                    value={customActivity}
+                    placeholder="Write your idea here..."
+                    onChange={(e)=>{
+                        setCustomActivity(e.target.value);
+                        set_selected_activity(e.target.value);
+                    }}
+                />
             </div>
 
             <button
