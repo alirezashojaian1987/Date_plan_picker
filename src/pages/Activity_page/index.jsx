@@ -1,5 +1,6 @@
 import { useState } from "react";
 import styles from "./Activity.module.scss";
+import toast from "react-hot-toast";
 
 export default function Activity_page({ setStep,date_data,set_date_data }){
     const [selected_activity,set_selected_activity]=useState(
@@ -48,7 +49,7 @@ export default function Activity_page({ setStep,date_data,set_date_data }){
 
     const handleNext=()=>{
         if(!selected_activity){
-            alert("Choose an activity!🥹");
+            toast.error("Choose an activity!🥹");
             return;
         }
 

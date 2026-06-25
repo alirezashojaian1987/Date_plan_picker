@@ -1,0 +1,30 @@
+.toast{
+    background: rgba(255,255,255,0.95) !important;
+    color: #444 !important;
+    border: 1px solid #ffd6ea !important;
+    border-radius: 16px !important;
+    padding: 14px 18px !important;
+    backdrop-filter: blur(10px);
+    box-shadow:
+        0 8px 20px rgba(248,112,214,0.15),
+        0 3px 8px rgba(0,0,0,0.05) !important;
+    font-weight: 500;
+    min-width: 260px;
+    animation: toastPop .25s ease-out;
+}
+
+@keyframes toastPop{
+    from{
+        opacity:0;
+        transform:
+            translateY(-10px)
+            scale(.95);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}

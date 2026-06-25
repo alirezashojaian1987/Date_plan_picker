@@ -7,6 +7,7 @@ import Activity_page from "./pages/Activity_page";
 import Final_page from "./pages/Final_page";
 import styles from "./App.module.scss";
 import FloatingHearts from "./components/FloatingHearts";
+import { Toaster } from 'react-hot-toast';
 
 function App(){
   const [step,setStep]=useState(0);
@@ -18,6 +19,14 @@ function App(){
 
   return(
     <div className={styles.App_container}>
+      <Toaster
+        position='top-right'
+        reverseOrder={false}
+        toastOptions={{
+          className:styles.toast
+        }}
+      />
+      
       <FloatingHearts/>
       {step===0 && <Welcome_page setStep={setStep}/>}
       {step===1 && <Questions_page setStep={setStep}/>}

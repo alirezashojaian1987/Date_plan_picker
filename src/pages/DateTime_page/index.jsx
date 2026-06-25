@@ -2,6 +2,7 @@ import { useState } from "react";
 import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
 import styles from "./DateTime.module.scss";
+import toast from "react-hot-toast";
 
 export default function DateTime_page({ setStep,date_data,set_date_data }){
     const [selectedDate,setSelectedDate]=useState(date_data.date || new Date());
@@ -30,7 +31,7 @@ export default function DateTime_page({ setStep,date_data,set_date_data }){
 
     const handleNext=()=>{
         if(!selectedTime){
-            alert("Please choose a time babe🥹");
+            toast.error("Please choose a time babe🥹");
             return;
         }
 
