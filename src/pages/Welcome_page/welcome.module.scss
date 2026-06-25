@@ -1,7 +1,12 @@
+@import "../../styles/variables.scss";
+
 .welcome_page{
     display: flex;
     justify-content: center;
     align-items: center;
+    min-height: 100vh;
+    position: relative;
+    z-index: 2;
 }
 
 .welcome_card{
@@ -9,36 +14,45 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap:10px;
-    background:white;
-    padding:20px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    gap:16px;
+    background:linear-gradient(
+        135deg,
+        #fff7fb 0%,
+        #ffe6f7 100%
+    );
+    padding:32px;
+    border-radius: 20px;
+    box-shadow:
+        0 20px 40px rgba(248,112,214,0.15),
+        0 8px 20px rgba(0,0,0,0.08);
     text-align: center;
-    height:190px;
-    width:350px;
+    min-height:220px;
+    width:380px;
 
     h2{
-        font-size: larger;
+        font-size: 22px;
         font-weight: 600;
+        line-height: 1.4;
+        color:#2c2c2c;
     }
 
     button{
         margin-top: 10px;
-        width:40%;
-        height:40px;
+        width:160px;
+        height:48px;
         padding:10px;
-        border-radius:7px;
+        border-radius:12px;
         border:transparent;
-        background-color: rgb(240, 128, 212);
+        background-color: $primary_color;
         color:white;
-        font-weight:bold;
-        font-size: 14px;
+        font-size: 15px;
+        font-weight:600;
+        cursor: pointer;
         transition: all 0.2s ease-in-out;
         &:hover{
-            background-color:rgb(255, 0, 191);
-            scale:1.1;
-            font-size: 15px;
+            background-color:$primary_color_hovered;
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 6px 16px rgba(248,112,214,0.35);
         }
     }
 }
