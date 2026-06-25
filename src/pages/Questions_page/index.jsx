@@ -22,9 +22,9 @@ export default function Questions_page({setStep}){
     return(
         <div className={styles.questions_page}>
             <div className={styles.question_card}>
-                <h3 className={styles.current_question}>{questions[currentQuestion]}</h3>
+                <h3 key={currentQuestion} className={styles.current_question}>{questions[currentQuestion]}</h3>
                 <div className={styles.btn_container}>
-                    <button className={styles.yes_btn} onClick={handleYes}>Yes❤️</button>
+                    <button className={styles.yes_btn} onClick={handleYes}>Yes <span>❤️</span></button>
                     <Moving_btn>No</Moving_btn>
                 </div>
             </div>

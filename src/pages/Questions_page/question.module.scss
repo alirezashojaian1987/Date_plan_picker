@@ -1,7 +1,11 @@
+@import "../../styles/variables.scss";
+
 .questions_page{
     display: flex;
     justify-content: center;
     align-items: center;
+    position: relative;
+    z-index: 2;
 }
 
 .question_card{
@@ -9,18 +13,33 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap:15px;
+    gap:24px;
     background:white;
     padding:20px 15px;
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
     text-align: center;
-    height:200px;
-    width:400px;
+    min-height:220px;
+    width:380px;
 
-    h3{
-        font-size: larger;
-        font-weight: 600;
+    .current_question{
+        font-size: 1.6rem;
+        font-weight: 700;
+        color:#444;
+        line-height:1.4;
+        animation: fadeIn 0.4s ease;
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(10px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
     }
 
     .btn_container{
@@ -37,15 +56,29 @@
         padding:10px;
         border-radius:7px;
         border:transparent;
-        background-color: rgb(240, 128, 212);
+        background-color:$primary_color;
         color:white;
         font-weight:bold;
         font-size: 14px;
         transition: all 0.2s ease-in-out;
         &:hover{
-            background-color:rgb(255, 0, 191);
+            background-color:$primary_color_hovered;
             scale:1.1;
-            font-size: 15px;
+        }
+
+        span{
+            display:inline-block;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat{
+            0%,100%{
+                transform:scale(1);
+            }
+
+            50%{
+                transform:scale(1.25);
+            }
         }
     }
 }
